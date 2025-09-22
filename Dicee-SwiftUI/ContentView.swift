@@ -1,0 +1,58 @@
+//
+//  ContentView.swift
+//  Dicee-SwiftUI
+//
+//  Created by Panagiotis on 15/9/25.
+//
+
+import SwiftUI
+
+struct ContentView: View {
+    @State var leftDiceNubmer = 1
+    @State var rightDiceNumber = 1
+
+    var body: some View {
+        ZStack{
+            Image("background")
+                .resizable()
+                .edgesIgnoringSafeArea(.all)
+            VStack {
+                Image("diceeLogo")
+                    .padding(.top)
+                Spacer()
+                HStack {
+                    DiceView(n: leftDiceNubmer)
+                    DiceView(n: rightDiceNumber)
+                }
+                .padding(.horizontal)
+                Spacer()
+                Button("Roll") {
+                    leftDiceNubmer = Int.random(in: 1...6)
+                    rightDiceNumber = Int.random(in: 1...6)
+                }
+                .font(.system(size: 50))
+                .fontWeight(.heavy)
+                .foregroundColor(.white)
+                .padding(.horizontal)
+                .background(Color.red)
+            }
+        }
+    }
+}
+
+struct DiceView: View {
+    
+    let n: Int
+    var body: some View {
+        Image("dice\(n)")
+            .resizable()
+            .aspectRatio(1, contentMode: .fit)
+            .padding()
+    }
+}
+
+#Preview {
+    ContentView()
+}
+
+
